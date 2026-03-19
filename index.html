@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sangam Multi Brand — Purnea's Premier Fashion Destination</title>
+  <meta name="description" content="Sangam Multi Brand — Where Every Occasion Finds Its Outfit. Purnea's most loved multi-brand fashion showroom on Zila School Road, Bhatta Bazaar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/shared.css" />
+
+  <style>
+    /* =========================================================
+       INDEX-ONLY STYLES
+    ========================================================= */
+
+    /* HERO */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-video-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .hero-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(74, 10, 18, 0.72) 0%,
+        rgba(26, 10, 18, 0.55) 50%,
+        rgba(107, 15, 26, 0.65) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 860px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      padding: 8px 20px;
+      margin-bottom: 1.8rem;
+      animation: heroFadeUp 1s ease 0.3s both;
+    }
+
+    .hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      animation: heroFadeUp 1s ease 0.5s both;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.2vw, 1.3rem);
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      margin-bottom: 3rem;
+      animation: heroFadeUp 1s ease 0.7s both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: heroFadeUp 1s ease 0.9s both;
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: heroFadeUp 1s ease 1.2s both;
+    }
+
+    .hero-scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    .scroll-mouse {
+      width: 24px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      padding-top: 6px;
+    }
+
+    .scroll-mouse::after {
+      content: '';
+      width: 3px;
+      height: 8px;
+      background: rgba(201, 168, 76, 0.7);
+      border-radius: 2px;
+      animation: scrollBob 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollBob {
+      0%, 100% { transform: translateY(0); opacity: 1; }
+      60% { transform: translateY(10px); opacity: 0; }
+    }
+
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MARQUEE STRIP */
+    .marquee-strip {
+      background: var(--maroon);
+      padding: 14px 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(201, 168, 76, 0.25);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.25);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 32px;
+      white-space: nowrap;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(201, 168, 76, 0.8);
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* CATEGORY CARDS */
+    #categories {
+      background: var(--cream);
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .category-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      aspect-ratio: 3/4;
+    }
+
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .category-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(74, 10, 18, 0.85) 0%,
+        rgba(74, 10, 18, 0.2) 50%,
+        transparent 100%
+      );
+      transition: background 0.5s ease;
+    }
+
+    .category-card:hover .category-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(74, 10, 18, 0.92) 0%,
+        rgba(74, 10, 18, 0.35) 60%,
+        transparent 100%
+      );
+    }
+
+    .category-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 36px 28px;
+      transform: translateY(8px);
+      transition: transform 0.5s ease;
+    }
+
+    .category-card:hover .category-content {
+      transform: translateY(0);
+    }
+
+    .category-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    }
+
+    .category-card:hover .category-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .category-name {
+      font-family: var(--font-heading);
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    .category-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.4s ease 0.15s, transform 0.4s ease 0.15s;
+    }
+
+    .category-card:hover .category-link {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .category-link svg {
+      transition: transform var(--transition-fast);
+    }
+
+    .category-card:hover .category-link svg {
+      transform: translateX(4px);
+    }
+
+    /* OCCASION CARDS */
+    #occasions {
+      background: var(--cream-dark);
+    }
+
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .occasion-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+      aspect-ratio: 4/5;
+    }
+
+    .occasion-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: brightness(0.88);
+    }
+
+    .occasion-card:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.7);
+    }
+
+    .occasion-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 10, 18, 0.88) 0%, transparent 60%);
+    }
+
+    .occasion-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 32px 28px;
+    }
+
+    .occasion-icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .occasion-name {
+      font-family: var(--font-heading);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+
+    .occasion-desc {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 0.05em;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .occasion-card:hover .occasion-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .occasion-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 2px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease 0.1s, transform 0.4s ease 0.1s;
+    }
+
+    .occasion-card:hover .occasion-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* BRANDS STRIP */
+    #brands {
+      background: var(--charcoal);
+      padding: 80px 0;
+    }
+
+    .brands-header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .brands-header .section-title {
+      color: var(--cream);
+    }
+
+    .brands-scroll-container {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .brands-scroll-container::before,
+    .brands-scroll-container::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 120px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .brands-scroll-container::before {
+      left: 0;
+      background: linear-gradient(to right, var(--charcoal), transparent);
+    }
+
+    .brands-scroll-container::after {
+      right: 0;
+      background: linear-gradient(to left, var(--charcoal), transparent);
+    }
+
+    .brands-track {
+      display: flex;
+      width: max-content;
+      animation: brandsScroll 22s linear infinite;
+      gap: 24px;
+    }
+
+    .brands-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes brandsScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .brand-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 180px;
+      height: 100px;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: border-color var(--transition-mid), background var(--transition-mid), transform var(--transition-fast);
+      flex-shrink: 0;
+      padding: 16px;
+    }
+
+    .brand-card:hover {
+      border-color: rgba(201, 168, 76, 0.5);
+      background: rgba(201, 168, 76, 0.04);
+      transform: translateY(-4px);
+    }
+
+    .brand-name {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: rgba(201, 168, 76, 0.55);
+      letter-spacing: 0.06em;
+      transition: color var(--transition-mid);
+    }
+
+    .brand-card:hover .brand-name {
+      color: var(--gold);
+    }
+
+    .brand-category {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.25);
+      margin-top: 4px;
+      transition: color var(--transition-mid);
+    }
+
+    .brand-card:hover .brand-category {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* COLLECTIONS GALLERY */
+    #collections {
+      background: var(--cream);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 20px;
+    }
+
+    .collection-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .collection-item:nth-child(1) {
+      grid-row: span 2;
+    }
+
+    .collection-item:nth-child(4) {
+      grid-row: span 2;
+    }
+
+    .collection-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 300px;
+      transition: transform 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .collection-item:nth-child(1) img,
+    .collection-item:nth-child(4) img {
+      min-height: 620px;
+    }
+
+    .collection-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .collection-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(74, 10, 18, 0);
+      transition: background 0.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .collection-item:hover .collection-hover-overlay {
+      background: rgba(74, 10, 18, 0.72);
+    }
+
+    .collection-info {
+      transform: translateY(20px);
+      opacity: 0;
+      transition: transform 0.45s ease, opacity 0.45s ease;
+    }
+
+    .collection-item:hover .collection-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .collection-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--maroon-dark);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 2px;
+      margin-bottom: 10px;
+    }
+
+    .collection-name {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .collection-item:nth-child(1) .collection-name,
+    .collection-item:nth-child(4) .collection-name {
+      font-size: 1.8rem;
+    }
+
+    /* MAP SECTION */
+    #map-section {
+      background: var(--charcoal);
+      padding: 100px 0 0;
+    }
+
+    .map-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 0;
+      align-items: stretch;
+    }
+
+    .map-info {
+      padding: 60px 60px 60px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .map-info .section-title {
+      color: var(--cream);
+    }
+
+    .map-info .section-subtitle {
+      color: rgba(250, 247, 242, 0.6);
+    }
+
+    .map-details {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .map-detail-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .map-detail-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(201, 168, 76, 0.1);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    .map-detail-text strong {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .map-detail-text p {
+      font-size: 0.9rem;
+      color: rgba(250, 247, 242, 0.7);
+      line-height: 1.5;
+    }
+
+    .map-embed {
+      position: relative;
+      min-height: 420px;
+    }
+
+    .map-embed iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 420px;
+      border: none;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* OUR STORY TIMELINE */
+    #story {
+      background: var(--cream);
+      padding: 120px 0;
+    }
+
+    .story-intro {
+      max-width: 680px;
+      margin: 0 auto 80px;
+      text-align: center;
+    }
+
+    .story-intro .section-title {
+      color: var(--charcoal);
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--gold) 15%,
+        var(--gold) 85%,
+        transparent
+      );
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      gap: 0;
+      margin-bottom: 60px;
+      align-items: center;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content {
+      grid-column: 1;
+      text-align: right;
+      padding-right: 50px;
+    }
+
+    .timeline-item:nth-child(odd) .timeline-empty {
+      grid-column: 3;
+    }
+
+    .timeline-item:nth-child(even) .timeline-content {
+      grid-column: 3;
+      text-align: left;
+      padding-left: 50px;
+      order: 3;
+    }
+
+    .timeline-item:nth-child(even) .timeline-empty {
+      grid-column: 1;
+      order: 1;
+    }
+
+    .timeline-item:nth-child(even) .timeline-node {
+      order: 2;
+    }
+
+    .timeline-node {
+      grid-column: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 1;
+    }
+
+    .timeline-dot {
+      width: 52px;
+      height: 52px;
+      background: var(--maroon-dark);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      box-shadow: 0 0 0 6px rgba(201, 168, 76, 0.08);
+      transition: box-shadow var(--transition-mid), background var(--transition-mid);
+    }
+
+    .timeline-item:hover .timeline-dot {
+      background: var(--gold);
+      color: var(--maroon-dark);
+      box-shadow: 0 0 0 10px rgba(201, 168, 76, 0.12);
+    }
+
+    .timeline-year {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-content {
+      padding: 28px 32px;
+      background: var(--white);
+      border-radius: 4px;
+      border: 1px solid rgba(201, 168, 76, 0.12);
+      box-shadow: var(--shadow-soft);
+      transition: box-shadow var(--transition-mid), border-color var(--transition-mid);
+    }
+
+    .timeline-item:hover .timeline-content {
+      box-shadow: var(--shadow-heavy);
+      border-color: rgba(201, 168, 76, 0.3);
+    }
+
+    .timeline-store-name {
+      font-family: var(--font-heading);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+
+    .timeline-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* INDEX-ONLY RESPONSIVE */
+    @media (max-width: 900px) {
+      .category-grid,
+      .occasion-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .category-card:nth-child(3),
+      .occasion-card:nth-child(3) {
+        grid-column: span 2;
+        aspect-ratio: 16/9;
+      }
+
+      .collections-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .collection-item:nth-child(1),
+      .collection-item:nth-child(4) {
+        grid-row: auto;
+      }
+
+      .map-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .map-info {
+        padding: 60px 0 40px;
+      }
+
+      .timeline::before {
+        left: 24px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 48px 1fr;
+        gap: 0 20px;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-content,
+      .timeline-item:nth-child(even) .timeline-content {
+        grid-column: 2;
+        text-align: left;
+        padding: 24px;
+        order: 2;
+      }
+
+      .timeline-item:nth-child(odd) .timeline-empty,
+      .timeline-item:nth-child(even) .timeline-empty {
+        display: none;
+      }
+
+      .timeline-node {
+        grid-column: 1;
+        order: 1;
+      }
+
+      .timeline-item:nth-child(even) .timeline-node {
+        order: 1;
+      }
+
+      .timeline-dot {
+        width: 40px;
+        height: 40px;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: clamp(2.5rem, 12vw, 5rem);
+      }
+
+      .collections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .category-grid,
+      .occasion-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .category-card:nth-child(3),
+      .occasion-card:nth-child(3) {
+        grid-column: auto;
+        aspect-ratio: 3/4;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary, .btn-outline {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader" role="status" aria-label="Loading Sangam Multi Brand">
+    <div class="loader-logo">Sangam</div>
+    <div class="loader-tagline">Multi Brand</div>
+    <div class="loader-bar">
+      <div class="loader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- NAVBAR (injected by shared.js) -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero" aria-label="Hero">
+    <div class="hero-video-wrap">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true"
+      >
+        <source src="content/videoplayback.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">Purnea's Premier Fashion Destination</div>
+      <h1 class="hero-title">
+        <em>Sangam</em><br />Multi Brand
+      </h1>
+      <p class="hero-tagline">Where Every Occasion Finds Its Outfit</p>
+      <div class="hero-cta-group">
+        <a href="#categories" class="btn-primary">
+          Explore Collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#story" class="btn-outline">Our Journey</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="scroll-mouse"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE STRIP
+  ============================================================ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="marquee-dot"></span>Manyavar</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Mufti</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Blackberry</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Levis</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Wrangler</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Killer</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Premium Brands</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Est. 1990</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Purnea, Bihar</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>3-Storeyed Showroom</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Manyavar</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Mufti</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Blackberry</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Levis</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Wrangler</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Killer</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Premium Brands</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Est. 1990</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>Purnea, Bihar</span>
+      <span class="marquee-item"><span class="marquee-dot"></span>3-Storeyed Showroom</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SECTION 1: SHOP BY CATEGORY
+  ============================================================ -->
+  <section id="categories" class="section" aria-labelledby="categories-heading">
+    <div class="container">
+      <header class="section-header reveal">
+        <span class="section-label">Explore</span>
+        <h2 class="section-title" id="categories-heading">Shop by Category</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">From everyday essentials to grand occasion wear — find it all under one roof at Sangam Multi Brand.</p>
+      </header>
+
+      <div class="category-grid">
+
+        <a href="collection.html?collection=men" class="category-card reveal stagger-1" tabindex="0" aria-label="Shop Men's Collection">
+          <img
+            src="https://picsum.photos/seed/men-fashion/600/800"
+            alt="Men's Fashion Collection"
+            loading="lazy"
+          />
+          <div class="category-overlay" aria-hidden="true"></div>
+          <div class="category-content">
+            <span class="category-label">New Arrivals</span>
+            <h3 class="category-name">Men</h3>
+            <span class="category-link">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="collection.html?collection=women" class="category-card reveal stagger-2" tabindex="0" aria-label="Shop Women's Collection">
+          <img
+            src="https://picsum.photos/seed/women-fashion/600/800"
+            alt="Women's Fashion Collection"
+            loading="lazy"
+          />
+          <div class="category-overlay" aria-hidden="true"></div>
+          <div class="category-content">
+            <span class="category-label">Trending</span>
+            <h3 class="category-name">Women</h3>
+            <span class="category-link">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+
+        <a href="collection.html?collection=kids" class="category-card reveal stagger-3" tabindex="0" aria-label="Shop Kids' Collection">
+          <img
+            src="https://picsum.photos/seed/kids-fashion/600/800"
+            alt="Kids' Fashion Collection"
+            loading="lazy"
+          />
+          <div class="category-overlay" aria-hidden="true"></div>
+          <div class="category-content">
+            <span class="category-label">Adorable Picks</span>
+            <h3 class="category-name">Kids</h3>
+            <span class="category-link">
+              Shop Now
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2: SHOP BY OCCASION
+  ============================================================ -->
+  <section id="occasions" class="section section-cream" aria-labelledby="occasions-heading">
+    <div class="container">
+      <header class="section-header centered reveal">
+        <span class="section-label">The Right Look</span>
+        <h2 class="section-title" id="occasions-heading">Shop by Occasion</h2>
+        <div class="gold-divider centered"></div>
+        <p class="section-subtitle">Every moment deserves the perfect outfit. Dress for the life you celebrate.</p>
+      </header>
+
+      <div class="occasion-grid">
+
+        <a href="collection.html?collection=wedding" class="occasion-card reveal stagger-1" tabindex="0" aria-label="Wedding Collection — lehengas and sherwanis">
+          <img
+            src="https://picsum.photos/seed/wedding/600/800"
+            alt="Wedding Collection"
+            loading="lazy"
+          />
+          <div class="occasion-overlay" aria-hidden="true"></div>
+          <div class="occasion-content">
+            <span class="occasion-icon" aria-hidden="true">&#128141;</span>
+            <h3 class="occasion-name">Wedding</h3>
+            <p class="occasion-desc">Lehengas, Sherwanis, Sarees &amp; more</p>
+            <span class="occasion-tag">Explore</span>
+          </div>
+        </a>
+
+        <a href="collection.html?collection=casual" class="occasion-card reveal stagger-2" tabindex="0" aria-label="Casual Everyday Wear Collection">
+          <img
+            src="https://picsum.photos/seed/casual/600/800"
+            alt="Casual Wear Collection"
+            loading="lazy"
+          />
+          <div class="occasion-overlay" aria-hidden="true"></div>
+          <div class="occasion-content">
+            <span class="occasion-icon" aria-hidden="true">&#9728;&#65039;</span>
+            <h3 class="occasion-name">Casual</h3>
+            <p class="occasion-desc">Everyday styles, comfortable &amp; chic</p>
+            <span class="occasion-tag">Explore</span>
+          </div>
+        </a>
+
+        <a href="collection.html?collection=holidays" class="occasion-card reveal stagger-3" tabindex="0" aria-label="Holiday and Festive Wear Collection">
+          <img
+            src="https://picsum.photos/seed/holiday/600/800"
+            alt="Holiday and Festive Wear Collection"
+            loading="lazy"
+          />
+          <div class="occasion-overlay" aria-hidden="true"></div>
+          <div class="occasion-content">
+            <span class="occasion-icon" aria-hidden="true">&#127881;</span>
+            <h3 class="occasion-name">Holidays</h3>
+            <p class="occasion-desc">Festive, vacation &amp; celebration wear</p>
+            <span class="occasion-tag">Explore</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED BRANDS
+  ============================================================ -->
+  <section id="brands" aria-labelledby="brands-heading">
+    <div class="brands-header reveal container">
+      <span class="section-label" style="text-align:center; display:block;">Under One Roof</span>
+      <h2 class="section-title" id="brands-heading" style="color:var(--cream); text-align:center;">Featured Brands</h2>
+      <div class="gold-divider centered"></div>
+    </div>
+
+    <div class="brands-scroll-container" role="list" aria-label="Featured brands">
+      <div class="brands-track">
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Mufti</span>
+          <span class="brand-category">Men's Fashion</span>
+        </div>
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Blackberry</span>
+          <span class="brand-category">Formal &amp; Casual</span>
+        </div>
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Manyavar</span>
+          <span class="brand-category">Ethnic Wear</span>
+        </div>
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Levis</span>
+          <span class="brand-category">Denim &amp; Casuals</span>
+        </div>
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Wrangler</span>
+          <span class="brand-category">Denim Lifestyle</span>
+        </div>
+        <div class="brand-card" role="listitem">
+          <span class="brand-name">Killer</span>
+          <span class="brand-category">Youth Fashion</span>
+        </div>
+        <!-- Duplicate for seamless loop -->
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Mufti</span>
+          <span class="brand-category">Men's Fashion</span>
+        </div>
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Blackberry</span>
+          <span class="brand-category">Formal &amp; Casual</span>
+        </div>
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Manyavar</span>
+          <span class="brand-category">Ethnic Wear</span>
+        </div>
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Levis</span>
+          <span class="brand-category">Denim &amp; Casuals</span>
+        </div>
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Wrangler</span>
+          <span class="brand-category">Denim Lifestyle</span>
+        </div>
+        <div class="brand-card" role="listitem" aria-hidden="true">
+          <span class="brand-name">Killer</span>
+          <span class="brand-category">Youth Fashion</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="height:80px;"></div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3: FANCY COLLECTIONS GALLERY
+  ============================================================ -->
+  <section id="collections" class="section" aria-labelledby="collections-heading">
+    <div class="container">
+      <header class="section-header centered reveal">
+        <span class="section-label">Curated Picks</span>
+        <h2 class="section-title" id="collections-heading">Fancy Collections</h2>
+        <div class="gold-divider centered"></div>
+        <p class="section-subtitle">Handpicked ensembles that define elegance, tradition, and modern flair.</p>
+      </header>
+
+      <div class="collections-grid">
+
+        <article class="collection-item reveal stagger-1" tabindex="0" role="button" aria-label="Royal Bridal Lehenga collection">
+          <img src="https://picsum.photos/seed/lehenga/600/900" alt="Royal Bridal Lehenga" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Bridal</span>
+              <h3 class="collection-name">Royal Bridal Lehenga</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="collection-item reveal stagger-2" tabindex="0" role="button" aria-label="Indo-Western Kurta collection">
+          <img src="https://picsum.photos/seed/kurta/600/400" alt="Indo-Western Kurta" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Ethnic</span>
+              <h3 class="collection-name">Indo-Western Kurta</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="collection-item reveal stagger-3" tabindex="0" role="button" aria-label="Designer Sherwani collection">
+          <img src="https://picsum.photos/seed/sherwani/600/400" alt="Designer Sherwani" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Groom</span>
+              <h3 class="collection-name">Designer Sherwani</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="collection-item reveal stagger-4" tabindex="0" role="button" aria-label="Festive Kids Wear collection">
+          <img src="https://picsum.photos/seed/kids/600/900" alt="Festive Kids Wear" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Kids</span>
+              <h3 class="collection-name">Festive Kids Wear</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="collection-item reveal stagger-5" tabindex="0" role="button" aria-label="Premium Denim Collection">
+          <img src="https://picsum.photos/seed/denim/600/400" alt="Premium Denim Collection" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Casual</span>
+              <h3 class="collection-name">Premium Denim Collection</h3>
+            </div>
+          </div>
+        </article>
+
+        <article class="collection-item reveal stagger-6" tabindex="0" role="button" aria-label="Formal Business Wear collection">
+          <img src="https://picsum.photos/seed/formal/600/400" alt="Formal Business Wear" loading="lazy" />
+          <div class="collection-hover-overlay">
+            <div class="collection-info">
+              <span class="collection-tag">Formal</span>
+              <h3 class="collection-name">Formal Business Wear</h3>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GOOGLE MAP SECTION
+  ============================================================ -->
+  <section id="map-section" aria-labelledby="map-heading">
+    <div class="container">
+      <div class="map-layout">
+        <div class="map-info">
+          <span class="section-label">Come See Us</span>
+          <h2 class="section-title" id="map-heading">Find Us</h2>
+          <div class="gold-divider"></div>
+          <p class="section-subtitle" style="color:rgba(250,247,242,0.6);">We'd love to have you visit our 3-storeyed showroom — the finest fashion destination in Purnea.</p>
+
+          <div class="map-details">
+            <div class="map-detail-item reveal">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Address</strong>
+                <p>Zila School Road, Bhatta Bazaar<br />Purnea, Bihar</p>
+              </div>
+            </div>
+
+            <div class="map-detail-item reveal stagger-1">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Store Hours</strong>
+                <p>Open 7 days a week<br />10:00 AM – 9:00 PM</p>
+              </div>
+            </div>
+
+            <div class="map-detail-item reveal stagger-2">
+              <div class="map-detail-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 11.5 19.36 19.36 0 0 1 1.64 2.9 2 2 0 0 1 3.6.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.96-.96a2 2 0 0 1 2.12-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 15l.19 1.92z"/></svg>
+              </div>
+              <div class="map-detail-text">
+                <strong>Contact</strong>
+                <p>Visit us in store for the best<br />personalized styling experience</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-embed">
+          <iframe
+            src="https://maps.google.com/maps?q=Bhatta+Bazaar+Purnea+Bihar&output=embed"
+            title="Sangam Multi Brand store location on Google Maps"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       OUR STORY — TIMELINE
+  ============================================================ -->
+  <section id="story" class="section" aria-labelledby="story-heading">
+    <div class="container">
+
+      <div class="story-intro reveal">
+        <span class="section-label" style="text-align:center; display:block;">Since 1990</span>
+        <h2 class="section-title" id="story-heading">Our Journey</h2>
+        <div class="gold-divider centered"></div>
+        <p class="section-subtitle" style="margin:0 auto; text-align:center;">
+          From a small shop with a big dream to Purnea's most loved fashion destination — a story of family, trust, and passion for clothing.
+        </p>
+      </div>
+
+      <div class="timeline" role="list">
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-content reveal reveal-left">
+            <h3 class="timeline-store-name">Dugar Dresses</h3>
+            <p class="timeline-text">A small shop with a big dream. Kuldeep Dugar started Dugar Dresses on Bhatta Bazaar road, offering quality fabrics and traditional wear to the people of Purnea.</p>
+          </div>
+          <div class="timeline-node reveal" aria-hidden="true">
+            <div class="timeline-dot">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <span class="timeline-year">1990</span>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-empty"></div>
+          <div class="timeline-node reveal" aria-hidden="true">
+            <div class="timeline-dot">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <span class="timeline-year">2000</span>
+          </div>
+          <div class="timeline-content reveal reveal-right">
+            <h3 class="timeline-store-name">Deepam</h3>
+            <p class="timeline-text">A decade of trust led to expansion. Deepam was born — a new store bringing contemporary styles to the region, serving a growing community of fashion-conscious customers.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-content reveal reveal-left">
+            <h3 class="timeline-store-name">Growth Continues</h3>
+            <p class="timeline-text">More collections, more smiles. The family business grew with new offerings for every occasion — from festive ethnic wear to modern casual styles — reaching more families across Purnea.</p>
+          </div>
+          <div class="timeline-node reveal" aria-hidden="true">
+            <div class="timeline-dot">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <span class="timeline-year">2008</span>
+          </div>
+          <div class="timeline-empty"></div>
+        </div>
+
+        <div class="timeline-item" role="listitem">
+          <div class="timeline-empty"></div>
+          <div class="timeline-node reveal" aria-hidden="true">
+            <div class="timeline-dot">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <span class="timeline-year">2015</span>
+          </div>
+          <div class="timeline-content reveal reveal-right">
+            <h3 class="timeline-store-name">Sangam</h3>
+            <p class="timeline-text">The confluence of everything. Sangam Multi Brand was established — bringing together the finest national brands under one 3-storeyed showroom, becoming Purnea's premier fashion destination.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER (injected by shared.js) -->
+  <div id="footer-placeholder"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/shared.js"></script>
+  <script>
+    /* Index-only JS: parallax hero + touch support for collection items */
+    (function () {
+      'use strict';
+
+      /* Parallax hero video */
+      var heroVideo = document.querySelector('.hero-video-wrap video');
+      if (heroVideo && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('scroll', function () {
+          var scrolled = window.pageYOffset;
+          if (scrolled < window.innerHeight) {
+            heroVideo.style.transform = 'translateY(' + (scrolled * 0.3) + 'px)';
+          }
+        }, { passive: true });
+      }
+
+      /* Category / occasion card keyboard support */
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.collection-item').forEach(function (card) {
+          card.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              card.click();
+            }
+          });
+        });
+
+        /* Timeline stagger on scroll */
+        var timelineItems = document.querySelectorAll('.timeline-item');
+        timelineItems.forEach(function (item, i) {
+          var revs = item.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+          revs.forEach(function (el) {
+            el.style.transitionDelay = (i * 0.15) + 's';
+          });
+        });
+
+        /* Touch fallback for collection hover overlays */
+        var isTouchDevice = window.matchMedia('(hover: none)').matches;
+        if (isTouchDevice) {
+          document.querySelectorAll('.collection-item').forEach(function (item) {
+            item.addEventListener('touchstart', function () {
+              document.querySelectorAll('.collection-item').forEach(function (other) {
+                other.classList.remove('touch-active');
+              });
+              item.classList.toggle('touch-active');
+            });
+          });
+
+          var touchStyle = document.createElement('style');
+          touchStyle.textContent = '.collection-item.touch-active .collection-hover-overlay { background: rgba(74,10,18,0.72); } .collection-item.touch-active .collection-info { opacity: 1; transform: translateY(0); }';
+          document.head.appendChild(touchStyle);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

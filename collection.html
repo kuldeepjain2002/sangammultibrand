@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Collection — Sangam Multi Brand</title>
+  <meta name="description" content="Browse our curated collections at Sangam Multi Brand, Purnea." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/shared.css" />
+  <!-- Data must load before listing.js -->
+  <script src="data/collections.js"></script>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbar-placeholder"></div>
+
+  <!-- PAGE HERO — background image, title, subtitle filled by JS -->
+  <section class="page-hero" id="page-hero" aria-label="Collection Hero">
+    <div class="page-hero-bg" id="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <nav class="page-hero-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="sep">&#8250;</span>
+        <span class="current" id="hero-collection-name"></span>
+      </nav>
+      <h1 class="page-hero-title" id="hero-title"></h1>
+      <p class="page-hero-subtitle" id="hero-subtitle"></p>
+    </div>
+  </section>
+
+  <!-- FILTER BAR — filter buttons filled by JS -->
+  <div class="filter-bar" role="toolbar" aria-label="Filter products">
+    <div class="filter-left">
+      <span class="filter-count" id="product-count"></span>
+      <div class="filter-buttons" id="filter-btns"></div>
+    </div>
+    <div class="filter-right">
+      <label for="sort-select">Sort by</label>
+      <select class="sort-select" id="sort-select">
+        <option value="default">New Arrivals</option>
+        <option value="price-asc">Price: Low to High</option>
+        <option value="price-desc">Price: High to Low</option>
+        <option value="discount">Best Discount</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- PRODUCTS GRID — filled by JS -->
+  <main class="products-section" aria-label="Products">
+    <div class="products-grid" id="products-grid"></div>
+    <div class="products-empty" id="empty-state" style="display:none;" aria-live="polite">
+      <h3>No items found</h3>
+      <p>Try selecting a different filter.</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footer-placeholder"></div>
+
+  <script src="js/shared.js"></script>
+  <script src="js/listing.js"></script>
+</body>
+</html>
